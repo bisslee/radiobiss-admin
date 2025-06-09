@@ -2,118 +2,112 @@
 
 <PageTitle>Dashboard - Admin RadioBiss</PageTitle>
 
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-12">
-            <h1 class="h3 mb-4">Dashboard</h1>
-        </div>
+<div class="space-y-6">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p class="text-gray-600">Visão geral do sistema da Rádio Biss</p>
     </div>
 
-    <div class="row">
-        <div class="col-md-3 mb-4">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h5 class="card-title">Billboards</h5>
-                            <p class="card-text fs-4">-</p>
-                        </div>
-                        <div class="align-self-center">
-                            <span class="bi bi-image fs-1"></span>
-                        </div>
-                    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Billboards</p>
+                    <p class="text-3xl font-bold text-gray-900">-</p>
                 </div>
-                <div class="card-footer">
-                    <a href="/billboards" class="text-white text-decoration-none">
-                        Ver todos <span class="bi bi-arrow-right"></span>
-                    </a>
+                <div class="h-12 w-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <i class="ri-billboard-line text-2xl text-blue-600"></i>
                 </div>
+            </div>
+            <div class="mt-4">
+                <a href="/billboards" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    Ver todos <i class="ri-arrow-right-line ml-1"></i>
+                </a>
             </div>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card bg-success text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h5 class="card-title">Shows</h5>
-                            <p class="card-text fs-4">-</p>
-                        </div>
-                        <div class="align-self-center">
-                            <span class="bi bi-broadcast fs-1"></span>
-                        </div>
-                    </div>
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Shows</p>
+                    <p class="text-3xl font-bold text-gray-900">-</p>
                 </div>
-                <div class="card-footer">
-                    <a href="/shows" class="text-white text-decoration-none">
-                        Ver todos <span class="bi bi-arrow-right"></span>
-                    </a>
+                <div class="h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center">
+                    <i class="ri-broadcast-line text-2xl text-green-600"></i>
                 </div>
+            </div>
+            <div class="mt-4">
+                <a href="/shows" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    Ver todos <i class="ri-arrow-right-line ml-1"></i>
+                </a>
             </div>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card bg-info text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h5 class="card-title">Clientes</h5>
-                            <p class="card-text fs-4">-</p>
-                        </div>
-                        <div class="align-self-center">
-                            <span class="bi bi-people fs-1"></span>
-                        </div>
-                    </div>
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Clientes</p>
+                    <p class="text-3xl font-bold text-gray-900">-</p>
                 </div>
-                <div class="card-footer">
-                    <a href="/customers" class="text-white text-decoration-none">
-                        Ver todos <span class="bi bi-arrow-right"></span>
-                    </a>
+                <div class="h-12 w-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <i class="ri-user-line text-2xl text-purple-600"></i>
                 </div>
+            </div>
+            <div class="mt-4">
+                <a href="/customers" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    Ver todos <i class="ri-arrow-right-line ml-1"></i>
+                </a>
             </div>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card bg-warning text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h5 class="card-title">Horários</h5>
-                            <p class="card-text fs-4">-</p>
-                        </div>
-                        <div class="align-self-center">
-                            <span class="bi bi-calendar fs-1"></span>
-                        </div>
-                    </div>
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Agendamentos</p>
+                    <p class="text-3xl font-bold text-gray-900">-</p>
                 </div>
-                <div class="card-footer">
-                    <a href="/schedules" class="text-white text-decoration-none">
-                        Ver todos <span class="bi bi-arrow-right"></span>
-                    </a>
+                <div class="h-12 w-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <i class="ri-calendar-line text-2xl text-orange-600"></i>
                 </div>
+            </div>
+            <div class="mt-4">
+                <a href="/schedules" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    Ver todos <i class="ri-arrow-right-line ml-1"></i>
+                </a>
             </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title mb-0">Bem-vindo ao Admin RadioBiss</h5>
-                </div>
-                <div class="card-body">
-                    <p class="card-text">
-                        Este é o painel administrativo da RadioBiss. Use o menu lateral para navegar entre as diferentes seções:
-                    </p>
-                    <ul>
-                        <li><strong>Billboards:</strong> Gerencie os banners e anúncios da rádio</li>
-                        <li><strong>Categorias:</strong> Organize as categorias dos billboards</li>
-                        <li><strong>Shows:</strong> Administre os programas da rádio</li>
-                        <li><strong>Horários:</strong> Configure a grade de programação</li>
-                        <li><strong>Clientes:</strong> Gerencie o cadastro de clientes</li>
-                    </ul>
-                </div>
-            </div>
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Bem-vindo ao Admin RadioBiss</h3>
+        </div>
+        <div class="p-6">
+            <p class="text-gray-600 mb-4">
+                Este é o painel administrativo da RadioBiss. Use o menu lateral para navegar entre as diferentes seções:
+            </p>
+            <ul class="space-y-2 text-gray-600">
+                <li class="flex items-start">
+                    <i class="ri-billboard-line text-blue-600 mr-2 mt-0.5"></i>
+                    <span><strong>Billboards:</strong> Gerencie os banners e anúncios da rádio</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="ri-list-check text-blue-600 mr-2 mt-0.5"></i>
+                    <span><strong>Categorias:</strong> Organize as categorias dos billboards</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="ri-broadcast-line text-blue-600 mr-2 mt-0.5"></i>
+                    <span><strong>Shows:</strong> Administre os programas da rádio</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="ri-calendar-line text-blue-600 mr-2 mt-0.5"></i>
+                    <span><strong>Agendamentos:</strong> Configure a grade de programação</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="ri-user-line text-blue-600 mr-2 mt-0.5"></i>
+                    <span><strong>Clientes:</strong> Gerencie o cadastro de clientes</span>
+                </li>
+            </ul>
         </div>
     </div>
 </div>

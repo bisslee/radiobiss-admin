@@ -2,59 +2,68 @@
 @inject IAuthService AuthService
 @inject NavigationManager Navigation
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Admin RadioBiss</a>
+<aside class="w-64 bg-white border-r border-gray-200 min-h-screen fixed">
+    <div class="p-4 flex items-center border-b border-gray-200">
+        <img src="https://static.readdy.ai/image/347baa86174ad24908751f21fe25e1ff/b55f3ab641dfb36c8451188293469554.png" alt="Radio Biss Logo" class="h-8 w-auto">
     </div>
-</div>
-
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-                  <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                        <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Dashboard
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="billboards">
-                        <span class="bi bi-image-nav-menu" aria-hidden="true"></span> Billboards
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="categories">
-                        <span class="bi bi-tags-nav-menu" aria-hidden="true"></span> Categorias
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="shows">
-                        <span class="bi bi-broadcast-nav-menu" aria-hidden="true"></span> Shows
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="schedules">
-                        <span class="bi bi-calendar-nav-menu" aria-hidden="true"></span> Horários
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="customers">
-                        <span class="bi bi-people-nav-menu" aria-hidden="true"></span> Clientes
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="/login">
-                        <span class="bi bi-box-arrow-in-right-nav-menu" aria-hidden="true"></span> Login
-                    </NavLink>
-                </div>
+    <nav class="p-4 space-y-1">
+        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-2">Principal</div>
+        <NavLink href="" Match="NavLinkMatch.All" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100" ActiveClass="bg-blue-50 text-primary hover:bg-blue-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-dashboard-line"></i>
+            </div>
+            Dashboard
+        </NavLink>
+        
+        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2 px-2">Conteúdo</div>
+        <NavLink href="billboards" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100" ActiveClass="bg-blue-50 text-primary hover:bg-blue-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-billboard-line"></i>
+            </div>
+            Billboards
+        </NavLink>
+        <NavLink href="categories" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100" ActiveClass="bg-blue-50 text-primary hover:bg-blue-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-list-check"></i>
+            </div>
+            Categorias
+        </NavLink>
+        <NavLink href="shows" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100" ActiveClass="bg-blue-50 text-primary hover:bg-blue-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-broadcast-line"></i>
+            </div>
+            Shows
+        </NavLink>
+        <NavLink href="schedules" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100" ActiveClass="bg-blue-50 text-primary hover:bg-blue-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-calendar-line"></i>
+            </div>
+            Agendamentos
+        </NavLink>
+        
+        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2 px-2">Usuários</div>
+        <NavLink href="customers" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100" ActiveClass="bg-blue-50 text-primary hover:bg-blue-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-user-line"></i>
+            </div>
+            Clientes
+        </NavLink>
+        
+        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2 px-2">Sistema</div>
+        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-settings-line"></i>
+            </div>
+            Configurações
+        </a>
+        <button @onclick="HandleLogout" class="flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100 w-full text-left">
+            <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-logout-box-line"></i>
+            </div>
+            Sair
+        </button>
     </nav>
-</div>
+</aside>
 
 @code {
     private async Task HandleLogout()
@@ -67,4 +76,3 @@
         Navigation.NavigateTo("/login");
     }
 }
-

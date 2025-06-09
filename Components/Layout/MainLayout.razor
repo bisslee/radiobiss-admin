@@ -1,24 +1,52 @@
 ﻿@inherits LayoutComponentBase
 
-
 <CascadingAuthenticationState>
-    <div class="page">
-        <div class="sidebar">
-            <NavMenu />
-        </div>
-
-        <main>
-            <div class="top-row px-4">
-                <span class="text-muted">Admin RadioBiss</span>
-            </div>
-
-            <article class="content px-4">
+    <div class="flex min-h-screen">
+        <NavMenu />
+        
+        <div class="flex-1 ml-64">
+            <header class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="flex items-center justify-between h-16 px-6">
+                    <div class="flex items-center">
+                        <nav class="flex" aria-label="Breadcrumb">
+                            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                                <li class="inline-flex items-center">
+                                    <a href="/" class="text-gray-700 hover:text-primary text-sm font-medium">Home</a>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button type="button" class="relative p-1 text-gray-500 hover:text-gray-700 focus:outline-none">
+                            <div class="w-6 h-6 flex items-center justify-center">
+                                <i class="ri-notification-3-line"></i>
+                            </div>
+                            <span class="absolute top-0 right-0 h-4 w-4 bg-red-500 rounded-full text-xs text-white flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <div class="relative">
+                            <button type="button" class="flex items-center space-x-3 focus:outline-none">
+                                <div class="flex-shrink-0 h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
+                                    <i class="ri-user-line"></i>
+                                </div>
+                                <div class="hidden md:block">
+                                    <div class="text-sm font-medium text-gray-700">Admin</div>
+                                    <div class="text-xs text-gray-500">admin@radiobiss.com.br</div>
+                                </div>
+                                <i class="ri-arrow-down-s-line text-gray-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="p-6">
                 @Body
-            </article>
-        </main>
+            </main>
+        </div>
     </div>
 
-    <div id="blazor-error-ui">
+    <div id="blazor-error-ui" class="blazor-error-boundary">
         Ocorreu um erro inesperado.
         <a href="" class="reload">Recarregar</a>
         <a class="dismiss">🗙</a>
