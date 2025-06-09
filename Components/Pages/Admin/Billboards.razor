@@ -1,0 +1,175 @@
+@page "/billboards"
+@using AdminRadioBiss.Models
+@using AdminRadioBiss.Services
+@inject IBillboardService BillboardService
+
+<PageTitle>Billboards - Admin RadioBiss</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3">Billboards</h1>
+                <button class="btn btn-primary">
+                    <span class="bi bi-plus"></span> Novo Billboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <div class="input-group">
+                <span class="input-group-text"><span class="bi bi-search"></span></span>
+                <input type="text" class="form-control" placeholder="Buscar por nome..." @bind="nameFilter" @onkeypress="@(async (e) => { if (e.Key == "Enter") await LoadBillboards(); })" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" @bind="categoryFilter">
+                <option value="">Todas as categorias</option>
+                @foreach (var category in categories)
+                {
+                    <option value="@category.Name">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-outline-primary" @onclick="LoadBillboards">
+                <span class="bi bi-search"></span> Buscar
+            </button>
+            <button class="btn btn-outline-secondary ms-2" @onclick="ClearFilters">
+                <span class="bi bi-x-circle"></span> Limpar
+            </button>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+            <p class="mt-2">Carregando billboards...</p>
+        </div>
+    }
+    else if (billboards.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome</th>
+                                        <th>Alias</th>
+                                        <th>Categoria</th>
+                                        <th>Status</th>
+                                        <th>Criado em</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var billboard in billboards)
+                                    {
+                                        <tr>
+                                            <td>@billboard.Id</td>
+                                            <td>@billboard.Name</td>
+                                            <td>@billboard.Alias</td>
+                                            <td>@billboard.BillboardCategory?.Name</td>
+                                            <td>
+                                                @if (billboard.Active)
+                                                {
+                                                    <span class="badge bg-success">Ativo</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Inativo</span>
+                                                }
+                                            </td>
+                                            <td>@billboard.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">
+                                                    <span class="bi bi-eye"></span>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary me-1">
+                                                    <span class="bi bi-pencil"></span>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger">
+                                                    <span class="bi bi-trash"></span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <span class="bi bi-image display-1 text-muted"></span>
+            <h4 class="mt-3">Nenhum billboard encontrado</h4>
+            <p class="text-muted">Não há billboards cadastrados ou que correspondam aos filtros aplicados.</p>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Billboard> billboards = new();
+    private List<BillboardCategory> categories = new();
+    private string nameFilter = string.Empty;
+    private string categoryFilter = string.Empty;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCategories();
+        await LoadBillboards();
+    }
+
+    private async Task LoadBillboards()
+    {
+        isLoading = true;
+        try
+        {
+            billboards = await BillboardService.GetBillboardsAsync(
+                string.IsNullOrWhiteSpace(nameFilter) ? null : nameFilter,
+                string.IsNullOrWhiteSpace(categoryFilter) ? null : categoryFilter
+            );
+        }
+        catch (Exception)
+        {
+            billboards = new List<Billboard>();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task LoadCategories()
+    {
+        try
+        {
+            categories = await BillboardService.GetCategoriesAsync();
+        }
+        catch (Exception)
+        {
+            categories = new List<BillboardCategory>();
+        }
+    }
+
+    private async Task ClearFilters()
+    {
+        nameFilter = string.Empty;
+        categoryFilter = string.Empty;
+        await LoadBillboards();
+    }
+}

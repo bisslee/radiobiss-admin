@@ -1,0 +1,215 @@
+@page "/shows"
+@using AdminRadioBiss.Models
+@using AdminRadioBiss.Services
+@inject IShowService ShowService
+
+<PageTitle>Shows - Admin RadioBiss</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3">Shows</h1>
+                <button class="btn btn-primary">
+                    <span class="bi bi-plus"></span> Novo Show
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <div class="input-group">
+                <span class="input-group-text"><span class="bi bi-search"></span></span>
+                <input type="text" class="form-control" placeholder="Buscar por título..." @bind="titleFilter" @onkeypress="@(async (e) => { if (e.Key == "Enter") await LoadShows(); })" />
+            </div>
+        </div>
+        <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="Buscar por apresentador..." @bind="speakerFilter" @onkeypress="@(async (e) => { if (e.Key == "Enter") await LoadShows(); })" />
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" @bind="dayFilter">
+                <option value="">Todos os dias</option>
+                <option value="0">Domingo</option>
+                <option value="1">Segunda</option>
+                <option value="2">Terça</option>
+                <option value="3">Quarta</option>
+                <option value="4">Quinta</option>
+                <option value="5">Sexta</option>
+                <option value="6">Sábado</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" @bind="activeFilter">
+                <option value="">Todos</option>
+                <option value="true">Ativos</option>
+                <option value="false">Inativos</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-outline-primary w-100" @onclick="LoadShows">
+                <span class="bi bi-search"></span> Buscar
+            </button>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+            <p class="mt-2">Carregando shows...</p>
+        </div>
+    }
+    else if (shows.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Título</th>
+                                        <th>Alias</th>
+                                        <th>Apresentador</th>
+                                        <th>Dia da Semana</th>
+                                        <th>Horário</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var show in shows)
+                                    {
+                                        <tr>
+                                            <td>@show.Id</td>
+                                            <td>@show.Title</td>
+                                            <td>@show.Alias</td>
+                                            <td>@show.SpeakerName</td>
+                                            <td>@GetDayOfWeekName(show.DayOfWeek)</td>
+                                            <td>
+                                                @if (show.StartTime.HasValue && show.EndTime.HasValue)
+                                                {
+                                                    @($"{show.StartTime:hh\\:mm} - {show.EndTime:hh\\:mm}")
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (show.Active)
+                                                {
+                                                    <span class="badge bg-success">Ativo</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Inativo</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1" @onclick="() => ViewShowComplete(show.Id)">
+                                                    <span class="bi bi-eye"></span>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary me-1">
+                                                    <span class="bi bi-pencil"></span>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger">
+                                                    <span class="bi bi-trash"></span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <span class="bi bi-broadcast display-1 text-muted"></span>
+            <h4 class="mt-3">Nenhum show encontrado</h4>
+            <p class="text-muted">Não há shows cadastrados ou que correspondam aos filtros aplicados.</p>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Show> shows = new();
+    private string titleFilter = string.Empty;
+    private string speakerFilter = string.Empty;
+    private string dayFilter = string.Empty;
+    private string activeFilter = string.Empty;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadShows();
+    }
+
+    private async Task LoadShows()
+    {
+        isLoading = true;
+        try
+        {
+            DayOfWeek? dayOfWeek = null;
+            if (!string.IsNullOrEmpty(dayFilter) && int.TryParse(dayFilter, out int dayValue))
+            {
+                dayOfWeek = (DayOfWeek)dayValue;
+            }
+
+            bool? active = null;
+            if (!string.IsNullOrEmpty(activeFilter) && bool.TryParse(activeFilter, out bool activeValue))
+            {
+                active = activeValue;
+            }
+
+            shows = await ShowService.GetShowsAsync(
+                string.IsNullOrWhiteSpace(titleFilter) ? null : titleFilter,
+                string.IsNullOrWhiteSpace(speakerFilter) ? null : speakerFilter,
+                dayOfWeek,
+                active
+            );
+        }
+        catch (Exception)
+        {
+            shows = new List<Show>();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private string GetDayOfWeekName(DayOfWeek? dayOfWeek)
+    {
+        if (!dayOfWeek.HasValue) return "-";
+        
+        return dayOfWeek.Value switch
+        {
+            DayOfWeek.Sunday => "Domingo",
+            DayOfWeek.Monday => "Segunda",
+            DayOfWeek.Tuesday => "Terça",
+            DayOfWeek.Wednesday => "Quarta",
+            DayOfWeek.Thursday => "Quinta",
+            DayOfWeek.Friday => "Sexta",
+            DayOfWeek.Saturday => "Sábado",
+            _ => "-"
+        };
+    }
+
+    private async Task ViewShowComplete(int showId)
+    {
+        try
+        {
+            var showComplete = await ShowService.GetShowCompleteByIdAsync(showId);
+        }
+        catch (Exception)
+        {
+        }
+    }
+}
