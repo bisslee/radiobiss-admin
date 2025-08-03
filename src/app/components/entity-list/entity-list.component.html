@@ -1,0 +1,127 @@
+<div class="entity-list-container">
+  <!-- Loading -->
+  <div class="loading-overlay" *ngIf="loading">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Carregando...</p>
+    </div>
+  </div>
+
+  <!-- Lista de Itens -->
+  <div class="entity-list" *ngIf="!loading">
+    <div class="entity-grid">
+      <div class="entity-card" *ngFor="let item of items">
+        <!-- Header: Título -->
+        <div class="card-header">
+          <h3>{{ item.title }}</h3>
+        </div>
+        
+        <!-- Body: Conteúdo Geral -->
+        <div class="card-content">
+          <div class="content-general">
+            <!-- Conteúdo customizado baseado no tipo de entidade -->
+            <ng-container [ngSwitch]="item['contentType']">
+              
+              <!-- Conteúdo para Categorias -->
+              <div *ngSwitchCase="'category'" class="category-content">
+                <div class="logo-container">
+                  <img 
+                    [src]="getCategoryImageUrl(item.content.logo)"
+                    [alt]="'Logo ' + item.title"
+                    [title]="'Logo ' + item.title"
+                    class="category-logo"
+                    (error)="onImageError($event)">
+                  <div class="logo-fallback" *ngIf="!item.content.logo || item.content.logo === ''">
+                    <span class="fallback-text">Imagem Neutra</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Conteúdo para Artigos -->
+              <div *ngSwitchCase="'article'" class="article-content">
+                <div class="article-subtitle" *ngIf="item.content.subTitle">
+                  <strong>Subtítulo:</strong> {{ item.content.subTitle }}
+                </div>
+                
+                <div class="article-author" *ngIf="item.content.author">
+                  <strong>Autor:</strong> {{ item.content.author }}
+                </div>
+                
+                <div class="article-description" *ngIf="item.content.description">
+                  <strong>Descrição:</strong> {{ item.content.description }}
+                </div>
+                
+                <div class="article-source" *ngIf="item.content.source">
+                  <strong>Fonte:</strong> {{ item.content.source }}
+                </div>
+                
+                <div class="article-link" *ngIf="item.content.link">
+                  <a [href]="item.content.link" target="_blank" class="link-btn">
+                    <i class="ri-external-link-line"></i>
+                    Ver artigo
+                  </a>
+                </div>
+                
+                <div class="article-date" *ngIf="item.content.publicatedAt">
+                  <strong>Publicado:</strong> {{ item.content.publicatedAt }}
+                </div>
+              </div>
+              
+              <!-- Conteúdo padrão -->
+              <div *ngSwitchDefault class="default-content">
+                <p>{{ item.content }}</p>
+              </div>
+              
+            </ng-container>
+          </div>
+        </div>
+        
+        <!-- Footer: 2 linhas -->
+        <div class="card-footer">
+          <!-- Linha 1: Status -->
+          <div class="status-line">
+            <span class="status-badge" [class]="getStatusColor(item.active)">
+              {{ getStatusText(item.active) }}
+            </span>
+            <span 
+              *ngFor="let status of item.status" 
+              class="additional-status">
+              {{ status }}
+            </span>
+          </div>
+          
+          <!-- Linha 2: Botões -->
+          <div class="actions-line">
+            <div class="card-actions">
+              <button 
+                *ngFor="let action of actions"
+                class="btn-icon"
+                [class.danger]="action.danger"
+                [disabled]="action.disabled"
+                (click)="onAction(item, action.action)"
+                [title]="action.label">
+                <i [class]="action.icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado vazio -->
+    <div class="empty-state" *ngIf="!loading && items.length === 0">
+      <div class="empty-icon">
+        <i class="ri-list-check"></i>
+      </div>
+      <h3>{{ emptyMessage }}</h3>
+      <p>{{ emptySubMessage }}</p>
+      <button 
+        *ngIf="showCreateButton"
+        class="btn-primary" 
+        (click)="onCreateItem()">
+        <i class="ri-add-line"></i>
+        {{ createButtonText }}
+      </button>
+    </div>
+  </div>
+</div> 

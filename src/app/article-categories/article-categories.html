@@ -1,0 +1,178 @@
+<div class="categories-container">
+  <!-- Loading -->
+  <div class="loading-overlay" *ngIf="loading">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Carregando categorias...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Gestão de Categorias</h1>
+      <p>Gerencie as categorias dos artigos do RadioBiss</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="toggleFilters()">
+        <span class="icon filter-icon"></span>
+        Filtros
+      </button>
+      <button class="btn-primary" (click)="openForm()">
+        <span class="icon plus-icon"></span>
+        Nova Categoria
+      </button>
+      <button class="btn-secondary" (click)="refreshData()" title="Atualizar dados">
+        <span class="icon">🔄</span>
+        Atualizar
+      </button>
+      <button class="btn-secondary" (click)="forceRefresh()" title="Forçar refresh completo">
+        <span class="icon">⚡</span>
+        Forçar Refresh
+      </button>
+      <button class="btn-secondary" (click)="clearBrowserCache()" title="Limpar cache do navegador">
+        <span class="icon">🗑️</span>
+        Limpar Cache
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-section" *ngIf="showFilters">
+    <div class="filters-content">
+      <div class="filter-group">
+        <label for="titleFilter">Nome da Categoria</label>
+        <input 
+          type="text" 
+          id="titleFilter"
+          [(ngModel)]="filters.title"
+          class="form-control"
+          placeholder="Buscar por nome...">
+      </div>
+      
+      <div class="filter-group">
+        <label for="statusFilter">Status</label>
+        <select 
+          id="statusFilter"
+          [(ngModel)]="filters.status"
+          class="form-control">
+          <option value="">Todos</option>
+          <option value="true">Ativos</option>
+          <option value="false">Inativos</option>
+        </select>
+      </div>
+      
+      <div class="filter-actions">
+        <button class="btn-secondary" (click)="clearFilters()">
+          Limpar Filtros
+        </button>
+        <button class="btn-primary" (click)="applyFilters()">
+          Aplicar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de Categorias usando Entity List Component -->
+  <div class="categories-list" *ngIf="!loading">
+    <div class="list-header">
+      <h2>Categorias ({{ totalItems }})</h2>
+      <div class="list-info">
+        <span>Página {{ currentPage }} de {{ totalPages }}</span>
+      </div>
+    </div>
+
+    <app-entity-list
+      [items]="getEntityItems()"
+      [loading]="loading"
+      [actions]="entityActions"
+      emptyMessage="Nenhuma categoria encontrada"
+      emptySubMessage="Crie sua primeira categoria para começar a organizar os artigos."
+      createButtonText="Criar Primeira Categoria"
+      (itemAction)="onEntityAction($event)"
+      (createItem)="onCreateCategory()">
+    </app-entity-list>
+
+    <!-- Paginação -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <div class="pagination-info">
+        <span>Mostrando {{ (currentPage - 1) * pageSize + 1 }} - {{ getCurrentPageEnd() }} de {{ totalItems }} categorias</span>
+      </div>
+      
+      <div class="pagination-controls">
+        <button 
+          class="btn-icon" 
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+          title="Página anterior">
+          <span class="icon prev-icon"></span>
+        </button>
+        
+        <div class="page-numbers">
+          <button 
+            *ngFor="let page of getPageNumbers()"
+            class="page-btn"
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)"
+            [title]="'Página ' + page">
+            {{ page }}
+          </button>
+        </div>
+        
+        <button 
+          class="btn-icon" 
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+          title="Próxima página">
+          <span class="icon next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal do Formulário -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingCategory ? 'Editar Categoria' : 'Nova Categoria' }}</h2>
+        <button class="btn-icon" (click)="closeForm()" title="Fechar">
+          <span class="icon close-icon"></span>
+        </button>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #categoryForm="ngForm" class="modal-form">
+        <div class="form-group">
+          <label for="title">Nome da Categoria *</label>
+          <input 
+            type="text" 
+            id="title" 
+            name="title"
+            [(ngModel)]="form.title" 
+            (input)="onTitleChange()"
+            required
+            class="form-control"
+            placeholder="Digite o nome da categoria">
+        </div>
+
+        <div class="form-group" *ngIf="generatedLogo">
+          <label>Logo Gerado Automaticamente</label>
+          <div class="logo-preview">
+            <span class="logo-text">{{ generatedLogo }}</span>
+            <small class="form-help">
+              Logo será: <strong>{{ generatedLogo }}</strong>
+            </small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="closeForm()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="!categoryForm.valid">
+            {{ editingCategory ? 'Atualizar' : 'Criar' }} Categoria
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

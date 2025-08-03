@@ -1,0 +1,169 @@
+<div class="dashboard-container">
+  <!-- Loading -->
+  <div class="loading-overlay" *ngIf="loading">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Carregando dados...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Visão geral do sistema Rádio Biss</p>
+  </div>
+
+  <!-- Cards de Estatísticas -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="ri-article-line"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.totalArticles }}</h3>
+        <p>Total de Artigos</p>
+        <span class="stat-detail">{{ stats.activeArticles }} ativos</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="ri-book-shelf-line"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.totalCategories }}</h3>
+        <p>Total de Categorias</p>
+        <span class="stat-detail">{{ stats.activeCategories }} ativas</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="ri-group-3-line"></i>
+      </div>
+      <div class="stat-content">
+        <h3>1</h3>
+        <p>Usuários Ativos</p>
+        <span class="stat-detail">Administrador</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="ri-server-line"></i>
+      </div>
+      <div class="stat-content">
+        <h3>100%</h3>
+        <p>Sistema Online</p>
+        <span class="stat-detail">Funcionando</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seções de Conteúdo -->
+  <div class="content-grid">
+    <!-- Artigos Recentes -->
+    <div class="content-card">
+      <div class="card-header">
+        <h2>Artigos Recentes</h2>
+        <a routerLink="/articles" class="view-all">Ver todos</a>
+      </div>
+      
+      <div class="card-content">
+        <div class="list-item" *ngFor="let article of stats.recentArticles">
+          <div class="item-info">
+            <h4>{{ article.title }}</h4>
+            <p *ngIf="article.subTitle">{{ article.subTitle }}</p>
+            <div class="article-meta">
+              <span class="category">{{ article.articleCategory?.title }}</span>
+              <span class="date">{{ formatDate(article.publicatedAt) }}</span>
+              <span class="author" *ngIf="article.author?.fullName || article.author?.nickName">
+                Por {{ article.author?.fullName || article.author?.nickName }} •
+              </span>
+            </div>
+          </div>
+          <div class="item-status">
+            <span class="status-badge" [class]="getStatusColor(article.active || false)">
+              {{ getStatusText(article.active || false) }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="empty-state" *ngIf="stats.recentArticles.length === 0">
+          <p>Nenhum artigo encontrado</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categorias Recentes -->
+    <div class="content-card">
+      <div class="card-header">
+        <h2>Categorias Recentes</h2>
+        <a routerLink="/categories" class="view-all">Ver todas</a>
+      </div>
+      
+      <div class="card-content">
+        <div class="list-item" *ngFor="let category of stats.recentCategories">
+          <div class="item-info">
+            <h4>{{ category.title }}</h4>
+            <div class="category-image" *ngIf="category.logo">
+              <img
+                [src]="'https://radiobiss.com.br/img/news/p-' + category.logo + '-thumb.png'" 
+                [alt]="'Logo ' + category.title"
+                [title]="'Logo ' + category.title"
+                class="category-thumb"
+                (error)="onImageError($event)">
+            </div>
+          </div>
+          <div class="item-status">
+            <span class="status-badge" [class]="getStatusColor(category.active || false)">
+              {{ getStatusText(category.active || false) }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="empty-state" *ngIf="stats.recentCategories.length === 0">
+          <p>Nenhuma categoria encontrada</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ações Rápidas -->
+  <div class="quick-actions">
+    <h2>Ações Rápidas</h2>
+    <div class="actions-grid">
+      <a routerLink="/articles" class="action-card">
+        <div class="action-icon">
+          <i class="ri-article-line"></i>
+        </div>
+        <h3>Novo Artigo</h3>
+        <p>Criar um novo artigo</p>
+      </a>
+      
+      <a routerLink="/categories" class="action-card">
+        <div class="action-icon">
+          <i class="ri-book-shelf-line"></i>
+        </div>
+        <h3>Nova Categoria</h3>
+        <p>Criar uma nova categoria</p>
+      </a>
+      
+      <a routerLink="/articles" class="action-card">
+        <div class="action-icon">
+          <i class="ri-edit-line"></i>
+        </div>
+        <h3>Gerenciar Artigos</h3>
+        <p>Editar artigos existentes</p>
+      </a>
+      
+      <a routerLink="/categories" class="action-card">
+        <div class="action-icon">
+          <i class="ri-settings-3-line"></i>
+        </div>
+        <h3>Gerenciar Categorias</h3>
+        <p>Editar categorias existentes</p>
+      </a>
+    </div>
+  </div>
+</div>

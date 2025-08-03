@@ -1,0 +1,52 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo-section">
+      <div class="logo">
+        <img src="assets/logo.svg" alt="Rádio Biss Logo" class="logo-image">
+        <h2>ADMIN</h2>
+      </div>
+    </div>
+    
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username"
+          [(ngModel)]="username" 
+          required
+          class="form-control"
+          placeholder="Digite seu usuário">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password"
+          [(ngModel)]="password" 
+          required
+          class="form-control"
+          placeholder="Digite sua senha">
+      </div>
+      
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      
+      <button 
+        type="submit" 
+        class="login-btn"
+        [disabled]="!loginForm.form.valid">
+        Entrar
+      </button>
+    </form>
+    
+    <div class="login-info">
+      <p>Use <strong>admin</strong> / <strong>admin</strong> para acessar</p>
+    </div>
+  </div>
+</div>
+
